@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/kromsam/shaffy-os/main/schema/profile.schema.json
+# Blender with Blender Lab's MCP server (projects.blender.org/lab/blender_mcp): the add-on that
+# runs a socket server inside Blender, and the MCP server that Claude Code, Claude Desktop and
+# Codex start to reach it. docs/PROFILES.md in Shaffy OS describes every section.
+---
+schema_version: 1
+description: Blender with Blender Lab's MCP add-on and its MCP server for Claude Code, Claude Desktop and Codex.
+# The first Shaffy OS release with profiles.
+minimum_release: v2026.11.10
+packages:
+  extra: [blender]
+ai:
+  mcp_servers:
+    # The server is not on PyPI (blender-mcp there is another project), so uv builds it from
+    # release 1.0.3's commit, the release of mcp/, on the system Python, with its Python
+    # packages as PyPI had them three days before this release of the profile, as Shaffy OS's
+    # mise waits three days for a release. It reaches the add-on on localhost:9876, and
+    # starts blender itself for the tools that read a saved file.
+    blender:
+      command: "/usr/bin/uvx"
+      args:
+        - "--python"
+        - "/usr/bin/python3"
+        - "--exclude-newer"
+        - "2026-11-19T00:00:00Z"
+        - "--from"
+        - "git+https://projects.blender.org/lab/blender_mcp.git@2cea8d566dde07fbac28a61d698909d69724e853#subdirectory=mcp"
+        - "blender-mcp"
+# The add-on as upstream releases it (mcp-1.0.3.zip), with the licence its repository added
+# later, in Blender 5.3's extension repository user_default; a later Blender reads another folder.
+assets:
+  "~/.config/blender/5.3/extensions/user_default/mcp/__init__.py": mcp/__init__.py
+  "~/.config/blender/5.3/extensions/user_default/mcp/LICENSE": mcp/LICENSE
+  "~/.config/blender/5.3/extensions/user_default/mcp/blender_manifest.toml": mcp/blender_manifest.toml
+  "~/.config/blender/5.3/extensions/user_default/mcp/capture_output.py": mcp/capture_output.py
+  "~/.config/blender/5.3/extensions/user_default/mcp/cli.py": mcp/cli.py
+  "~/.config/blender/5.3/extensions/user_default/mcp/deferred_tool.py": mcp/deferred_tool.py
+  "~/.config/blender/5.3/extensions/user_default/mcp/execute_blocking.py": mcp/execute_blocking.py
+  "~/.config/blender/5.3/extensions/user_default/mcp/execute_interactive.py": mcp/execute_interactive.py
+  "~/.config/blender/5.3/extensions/user_default/mcp/mcp_to_blender_server.py": mcp/mcp_to_blender_server.py
+  "~/.config/blender/5.3/extensions/user_default/mcp/weak_sandbox.py": mcp/weak_sandbox.py

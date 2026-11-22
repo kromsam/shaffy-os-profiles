@@ -10,6 +10,25 @@ precedence = "closest"
 SPDX-FileCopyrightText = "2026 Sam Simons"
 SPDX-License-Identifier = "MIT"
 
+# Blender Lab's MCP add-on (projects.blender.org/lab/blender_mcp, mcp-1.0.3.zip of release v1.0.3)
+# and the licence its repository added after that release, copied unchanged.
+[[annotations]]
+path = [
+  "blender/mcp/LICENSE",
+  "blender/mcp/__init__.py",
+  "blender/mcp/blender_manifest.toml",
+  "blender/mcp/capture_output.py",
+  "blender/mcp/cli.py",
+  "blender/mcp/deferred_tool.py",
+  "blender/mcp/execute_blocking.py",
+  "blender/mcp/execute_interactive.py",
+  "blender/mcp/mcp_to_blender_server.py",
+  "blender/mcp/weak_sandbox.py",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Blender Authors"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
 # FreeCAD MCP's addon (github.com/neka-nat/freecad-mcp, addon/FreeCADMCP at v0.1.32) and its
 # licence, copied unchanged.
 [[annotations]]
