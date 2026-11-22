@@ -40,9 +40,26 @@ waits for it, and again after an update of the profile or a `uv cache clean`:
 /usr/bin/uvx --python /usr/bin/python3 --exclude-newer 2026-11-19T00:00:00Z --from "git+https://projects.blender.org/lab/blender_mcp.git@2cea8d566dde07fbac28a61d698909d69724e853#subdirectory=mcp" blender-mcp --help
 ```
 
-Then open Blender, allow online access when it asks (or turn on **Allow Online Access**
-under **Edit > Preferences > System > Network**), enable **MCP** under **Edit >
-Preferences > Add-ons**, and restart Claude Desktop and any running agent sessions.
+Then set the two settings below in Blender, and restart Claude Desktop and any running agent
+sessions.
+
+### Set in Blender
+
+Blender keeps these two settings in its own preferences, `userpref.blend` in
+`~/.config/blender/5.3/config/`, a binary file that Blender rewrites itself, so the profile
+cannot set them. A script that set them at every start could, but then you could not turn
+either off, and online access is a setting for all of Blender. Set them once:
+
+1. **Online access.** Under **Edit > Preferences > System > Network**, tick **Allow Online
+   Access**. Blender's first start may ask the same. Without it, the add-on's server does
+   not start.
+2. **The add-on.** Under **Edit > Preferences > Add-ons**, tick **MCP**. Expanded, its entry
+   says **Server is running**, and from then on the server starts with Blender.
+
+Blender saves its preferences when it quits. If you turned off **Auto-Save Preferences** in
+the menu (☰) at the bottom left of the preferences, click **Save Preferences** there
+instead. A new Blender release starts with new preferences unless you load the previous
+release's, so set both again then.
 
 Install neither of the other copies: Blender Lab's extension repository,
 `https://lab.blender.org/`, offers the same add-on, and Claude Desktop's directory the same
