@@ -1,0 +1,44 @@
+# Copyright and licence of every file, in the REUSE format (https://reuse.software). The
+# profiles are MIT (LICENSE). The annotations below it name the files copied from another
+# project, which keep their upstream's form: ./bin/shaffy profile check does not lint them.
+# The last matching annotation wins.
+version = 1
+
+[[annotations]]
+path = "**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Sam Simons"
+SPDX-License-Identifier = "MIT"
+
+# FreeCAD MCP's addon (github.com/neka-nat/freecad-mcp, addon/FreeCADMCP at v0.1.32) and its
+# licence, copied unchanged.
+[[annotations]]
+path = [
+  "freecad/FreeCADMCP/Init.py",
+  "freecad/FreeCADMCP/InitGui.py",
+  "freecad/FreeCADMCP/LICENSE",
+  "freecad/FreeCADMCP/package.xml",
+  "freecad/FreeCADMCP/rpc_server/__init__.py",
+  "freecad/FreeCADMCP/rpc_server/commands.py",
+  "freecad/FreeCADMCP/rpc_server/dispatch_health.py",
+  "freecad/FreeCADMCP/rpc_server/fem_executor.py",
+  "freecad/FreeCADMCP/rpc_server/fem_loads.py",
+  "freecad/FreeCADMCP/rpc_server/gui_dispatch.py",
+  "freecad/FreeCADMCP/rpc_server/ip_filter.py",
+  "freecad/FreeCADMCP/rpc_server/object_factory.py",
+  "freecad/FreeCADMCP/rpc_server/object_validation.py",
+  "freecad/FreeCADMCP/rpc_server/parts_library.py",
+  "freecad/FreeCADMCP/rpc_server/property_mapper.py",
+  "freecad/FreeCADMCP/rpc_server/rpc_server.py",
+  "freecad/FreeCADMCP/rpc_server/screencopy.py",
+  "freecad/FreeCADMCP/rpc_server/script_state.py",
+  "freecad/FreeCADMCP/rpc_server/serialize.py",
+  "freecad/FreeCADMCP/rpc_server/settings.py",
+  "freecad/FreeCADMCP/rpc_server/stdout_capture.py",
+  "freecad/FreeCADMCP/rpc_server/task_history.py",
+  "freecad/FreeCADMCP/rpc_server/version.py",
+  "freecad/FreeCADMCP/rpc_server/view_manager.py",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2025 Shirokuma (k tanaka)"
+SPDX-License-Identifier = "MIT"

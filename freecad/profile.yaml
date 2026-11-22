@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/kromsam/shaffy-os/main/schema/profile.schema.json
+# FreeCAD with FreeCAD MCP (github.com/neka-nat/freecad-mcp): the addon that runs an XML-RPC
+# server inside FreeCAD, and the MCP server that Claude Code, Claude Desktop and Codex start to
+# reach it. docs/PROFILES.md in Shaffy OS describes every section.
+---
+schema_version: 1
+description: FreeCAD with FreeCAD MCP, its addon and the MCP server for Claude Code, Claude Desktop and Codex.
+# The first Shaffy OS release with profiles.
+minimum_release: v2026.11.10
+packages:
+  extra: [freecad]
+overrides:
+  mise: mise.toml
+ai:
+  mcp_servers:
+    # mise installs the server (mise.toml) and starts it; it reaches the addon on 127.0.0.1:9875.
+    freecad:
+      command: "/usr/bin/mise"
+      args: ["exec", "pypi:freecad-mcp", "--", "freecad-mcp"]
+# The addon as upstream releases it, with its licence: FreeCADMCP/ holds release 0.1.32, the
+# release mise.toml pins. The folder is FreeCAD 1.1's; a later FreeCAD reads another.
+assets:
+  "~/.local/share/FreeCAD/v1-1/Mod/FreeCADMCP/Init.py": FreeCADMCP/Init.py
+  "~/.local/share/FreeCAD/v1-1/Mod/FreeCADMCP/InitGui.py": FreeCADMCP/InitGui.py
+  "~/.local/share/FreeCAD/v1-1/Mod/FreeCADMCP/LICENSE": FreeCADMCP/LICENSE
+  "~/.local/share/FreeCAD/v1-1/Mod/FreeCADMCP/package.xml": FreeCADMCP/package.xml
+  "~/.local/share/FreeCAD/v1-1/Mod/FreeCADMCP/rpc_server/__init__.py": FreeCADMCP/rpc_server/__init__.py
+  "~/.local/share/FreeCAD/v1-1/Mod/FreeCADMCP/rpc_server/commands.py": FreeCADMCP/rpc_server/commands.py
+  "~/.local/share/FreeCAD/v1-1/Mod/FreeCADMCP/rpc_server/dispatch_health.py": FreeCADMCP/rpc_server/dispatch_health.py
+  "~/.local/share/FreeCAD/v1-1/Mod/FreeCADMCP/rpc_server/fem_executor.py": FreeCADMCP/rpc_server/fem_executor.py
+  "~/.local/share/FreeCAD/v1-1/Mod/FreeCADMCP/rpc_server/fem_loads.py": FreeCADMCP/rpc_server/fem_loads.py
+  "~/.local/share/FreeCAD/v1-1/Mod/FreeCADMCP/rpc_server/gui_dispatch.py": FreeCADMCP/rpc_server/gui_dispatch.py
+  "~/.local/share/FreeCAD/v1-1/Mod/FreeCADMCP/rpc_server/ip_filter.py": FreeCADMCP/rpc_server/ip_filter.py
+  "~/.local/share/FreeCAD/v1-1/Mod/FreeCADMCP/rpc_server/object_factory.py": FreeCADMCP/rpc_server/object_factory.py
+  "~/.local/share/FreeCAD/v1-1/Mod/FreeCADMCP/rpc_server/object_validation.py": FreeCADMCP/rpc_server/object_validation.py
+  "~/.local/share/FreeCAD/v1-1/Mod/FreeCADMCP/rpc_server/parts_library.py": FreeCADMCP/rpc_server/parts_library.py
+  "~/.local/share/FreeCAD/v1-1/Mod/FreeCADMCP/rpc_server/property_mapper.py": FreeCADMCP/rpc_server/property_mapper.py
+  "~/.local/share/FreeCAD/v1-1/Mod/FreeCADMCP/rpc_server/rpc_server.py": FreeCADMCP/rpc_server/rpc_server.py
+  "~/.local/share/FreeCAD/v1-1/Mod/FreeCADMCP/rpc_server/screencopy.py": FreeCADMCP/rpc_server/screencopy.py
+  "~/.local/share/FreeCAD/v1-1/Mod/FreeCADMCP/rpc_server/script_state.py": FreeCADMCP/rpc_server/script_state.py
+  "~/.local/share/FreeCAD/v1-1/Mod/FreeCADMCP/rpc_server/serialize.py": FreeCADMCP/rpc_server/serialize.py
+  "~/.local/share/FreeCAD/v1-1/Mod/FreeCADMCP/rpc_server/settings.py": FreeCADMCP/rpc_server/settings.py
+  "~/.local/share/FreeCAD/v1-1/Mod/FreeCADMCP/rpc_server/stdout_capture.py": FreeCADMCP/rpc_server/stdout_capture.py
+  "~/.local/share/FreeCAD/v1-1/Mod/FreeCADMCP/rpc_server/task_history.py": FreeCADMCP/rpc_server/task_history.py
+  "~/.local/share/FreeCAD/v1-1/Mod/FreeCADMCP/rpc_server/version.py": FreeCADMCP/rpc_server/version.py
+  "~/.local/share/FreeCAD/v1-1/Mod/FreeCADMCP/rpc_server/view_manager.py": FreeCADMCP/rpc_server/view_manager.py

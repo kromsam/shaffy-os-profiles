@@ -6,6 +6,7 @@ here with a `profile.yaml` is one profile, named after the folder.
 
 | Profile | What it sets up |
 | --- | --- |
+| [freecad](freecad/README.md) | FreeCAD with FreeCAD MCP: its addon, and its MCP server for Claude Code, Claude Desktop and Codex. |
 | [ruby](ruby/README.md) | Ruby through mise with the ruby-lsp gem, LazyVim's Ruby extra and Claude Code's ruby-lsp plugin. |
 
 ## Use a profile
@@ -37,4 +38,5 @@ checkout. CI runs the same check on every push.
 
 ## Licence
 
-[MIT](LICENSE).
+[MIT](LICENSE), except the files that [REUSE.toml](REUSE.toml) attributes to another project,
+which keep their own licence.

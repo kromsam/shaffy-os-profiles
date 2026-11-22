@@ -1,0 +1,4 @@
+# FreeCAD MCP's server, pinned to the release of the addon in FreeCADMCP/: the server warns when
+# the two differ, so a new release updates both. On the system Python, as Shaffy OS's Zotero MCP.
+[tools]
+"pypi:freecad-mcp" = { version = "0.1.32", uvx_args = "--python /usr/bin/python3" }

@@ -4,3 +4,5 @@
 # the exact text the rule matched (home-path matches /home/<name>, without the rest of the path),
 # and the reason. A value that matches your account, your machine, your Git identity or your
 # supplement's denylist can never be listed: the entry would publish it.
+email	freecad/FreeCADMCP/package.xml	nekanat.stock@gmail.com	FreeCAD MCP's maintainer address, as upstream's package.xml publishes it
+private-ip	freecad/FreeCADMCP/rpc_server/commands.py	*	the examples in FreeCAD MCP's allowed-IPs prompt, as upstream wrote them
