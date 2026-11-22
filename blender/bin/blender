@@ -1,0 +1,10 @@
+#!/bin/sh
+# Blender's official build, which mise installs (mise.toml), for the desktop entry, the
+# terminal and the MCP server alike. mise names its path from the home, so a project's mise
+# configuration does not change it, and the script stops when mise has no Blender: looked up
+# on PATH instead, blender would be this script again.
+blender=$(cd "${HOME}" && /usr/bin/mise which blender) || {
+  echo 'blender: mise has not installed Blender; run ./bin/shaffy update' >&2
+  exit 127
+}
+exec "${blender}" "$@"

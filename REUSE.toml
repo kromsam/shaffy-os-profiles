@@ -10,6 +10,26 @@ precedence = "closest"
 SPDX-FileCopyrightText = "2026 Sam Simons"
 SPDX-License-Identifier = "MIT"
 
+# Blender's desktop entry (github.com/blender/blender, release/freedesktop of the release in
+# blender/mise.toml, 5.3.0) and Blender's licence (doc/license/GPL-license.txt), copied unchanged.
+[[annotations]]
+path = [
+  "blender/launcher/LICENSE",
+  "blender/launcher/blender.desktop",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Blender Authors"
+SPDX-License-Identifier = "GPL-2.0-or-later"
+
+# The Blender logo, from the same folder: the Blender Foundation's trademark, outside Blender's
+# GPL, here unaltered to point to Blender, as the Foundation's logo terms allow
+# (https://www.blender.org/about/logo/).
+[[annotations]]
+path = "blender/launcher/blender.svg"
+precedence = "override"
+SPDX-FileCopyrightText = "Blender Foundation"
+SPDX-License-Identifier = "LicenseRef-Blender-Logo"
+
 # Blender Lab's MCP add-on (projects.blender.org/lab/blender_mcp, mcp-1.0.3.zip of release v1.0.3)
 # and the licence its repository added after that release, copied unchanged.
 [[annotations]]

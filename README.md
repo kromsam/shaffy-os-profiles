@@ -6,7 +6,7 @@ here with a `profile.yaml` is one profile, named after the folder.
 
 | Profile | What it sets up |
 | --- | --- |
-| [blender](blender/README.md) | Blender with Blender Lab's MCP add-on and its MCP server for Claude Code, Claude Desktop and Codex. |
+| [blender](blender/README.md) | Blender's official build with Blender Lab's MCP add-on and its MCP server for Claude Code, Claude Desktop and Codex. |
 | [freecad](freecad/README.md) | FreeCAD with FreeCAD MCP: its addon, and its MCP server for Claude Code, Claude Desktop and Codex. |
 | [ruby](ruby/README.md) | Ruby through mise with the ruby-lsp gem, LazyVim's Ruby extra and Claude Code's ruby-lsp plugin. |
 
