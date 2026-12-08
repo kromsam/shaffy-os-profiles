@@ -1,0 +1,5 @@
+# Mobile MCP's server, pinned to a release, and the Node.js it runs on. A Node.js the
+# supplement sets wins over this one.
+[tools]
+node = "lts"
+"npm:@mobilenext/mobile-mcp" = "1.0.21"

@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/kromsam/shaffy-os/main/schema/profile.schema.json
+# An Android phone for agents: adb and scrcpy, and Mobile MCP (github.com/mobile-next/mobile-mcp),
+# the MCP server through which Claude Code, Claude Desktop and Codex see and operate a phone over
+# adb. docs/PROFILES.md in Shaffy OS describes every section.
+---
+schema_version: 1
+description: An Android phone for agents, with adb, scrcpy and Mobile MCP, the MCP server for Claude Code, Claude Desktop and Codex.
+# The first Shaffy OS release with profiles.
+minimum_release: v2026.11.10
+# systemd's own 70-uaccess.rules gives the signed-in user a phone's adb interface, so Arch's
+# android-udev rules are not needed.
+packages:
+  extra: [android-tools, scrcpy]
+overrides:
+  mise: mise.toml
+ai:
+  mcp_servers:
+    # mise installs the server (mise.toml) and starts it; it reaches the phone through the adb
+    # on PATH. Its anonymous usage reports (PostHog and Scarf) stay off.
+    mobile:
+      command: "/usr/bin/mise"
+      args: ["exec", "npm:@mobilenext/mobile-mcp", "--", "mcp-server-mobile"]
+      env:
+        MOBILEMCP_DISABLE_TELEMETRY: "1"
