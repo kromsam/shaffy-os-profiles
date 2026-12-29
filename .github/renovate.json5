@@ -1,0 +1,28 @@
+// Renovate raises the versions that the profiles' mise.toml files pin. The blender profile's
+// download is not among them: its version, URL, checksum and add-on folder change together, by hand.
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: ["config:recommended"],
+  enabledManagers: ["mise"],
+  timezone: "Europe/Amsterdam",
+  // One pull request a week, which a person merges; an open one changes only on Mondays. The window is
+  // the whole day, because Renovate can take up to eleven hours to come back to a repository.
+  schedule: ["* * * * 1"],
+  updateNotScheduled: false,
+  automerge: false,
+  minimumReleaseAge: "3 days",
+  packageRules: [
+    {
+      matchPackageNames: ["*"],
+      groupName: "weekly updates",
+    },
+    {
+      // The server must match the addon that freecad/FreeCADMCP/ copies, so a new release is only
+      // listed on the dependency dashboard: update both, and the release that README.md, REUSE.toml
+      // and profile.yaml name.
+      matchPackageNames: ["freecad-mcp"],
+      groupName: null,
+      dependencyDashboardApproval: true,
+    },
+  ],
+}

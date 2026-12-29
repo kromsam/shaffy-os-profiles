@@ -5,9 +5,9 @@ An Android phone that agents can see and operate, through
 
 - **The packages** `android-tools` (adb) and `scrcpy` from the Arch repositories. systemd's own
   udev rules already give the signed-in user a phone's adb interface.
-- **The MCP server** `@mobilenext/mobile-mcp`, release 1.0.21, which mise installs from npm
-  with the Node.js it runs on. Shaffy OS adds it as `mobile` to Claude Code, Claude Desktop
-  and Codex, which start it with `mise exec npm:@mobilenext/mobile-mcp -- mcp-server-mobile`.
+- **The MCP server** `@mobilenext/mobile-mcp`, at the release `mise.toml` pins, which mise
+  installs from npm with the Node.js it runs on. Shaffy OS adds it as `mobile` to Claude Code,
+  Claude Desktop and Codex, which start it with `mise exec npm:@mobilenext/mobile-mcp -- mcp-server-mobile`.
 
 What it can do: while a phone is connected and has allowed this computer's adb key, the server
 can read the screen and its accessibility tree, tap, swipe and type, list, start, install and
